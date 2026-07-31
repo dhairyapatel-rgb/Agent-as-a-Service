@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme tokens — semantic reference</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { overflow: hidden; }
+  .card { flex-direction: column; gap: 14px; padding: 22px 26px; }
+
+  .hd { display: flex; align-items: baseline; justify-content: space-between; }
+  .hd .ttl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .hd .ttl b { color: var(--flame); font-weight: 500; }
+  .hd .note {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--fg-faint);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+  thead th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--fg-faint);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 9px;
+    padding: 0 8px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th.sw { width: 64px; text-align: center; }
+  tbody td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--fg-mute);
+    line-height: 1.3;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody td.tok { color: var(--fg); }
+  tbody td.use { font-family: var(--font-body); color: var(--fg-mute); font-size: 11px; }
+  tbody td.sw { text-align: center; }
+  tbody td.sw .chip {
+    display: inline-block;
+    width: 44px;
+    height: 22px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tbody td.sw .chip.border-only {
+    background: transparent;
+    border-style: dashed;
+    border-color: rgba(255,255,255,0.35);
+  }
+  body[data-theme="light"] tbody td.sw .chip.border-only,
+  .card.light tbody td.sw .chip.border-only { border-color: rgba(10,10,10,0.35); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .col h4 {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .col h4 .pill {
+    background: var(--flame);
+    color: #0A0A0A;
+    padding: 2px 6px;
+    border-radius: 9999px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+  .col.dark { background: var(--ink-950); color: var(--fg-on-dark);
+    --fg: var(--fg-on-dark); --fg-mute: var(--fg-on-dark-mute); --fg-dim: var(--fg-on-dark-dim); --fg-faint: var(--fg-on-dark-faint); --border: var(--border-on-dark);
+    padding: 14px; border-radius: 12px; }
+  .col.light { background: var(--ivory); color: var(--fg-on-light);
+    --fg: var(--fg-on-light); --fg-mute: var(--fg-on-light-mute); --fg-dim: var(--fg-on-light-dim); --fg-faint: var(--fg-on-light-faint); --border: var(--border-on-light);
+    padding: 14px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="hd">
+    <div class="ttl">— SEMANTIC TOKENS · CONSUME THESE, NOT THE RAW PALETTE · <b>FLIP VIA [data-theme]</b></div>
+    <div class="note">colors_and_type.css</div>
+  </div>
+
+  <div class="pair">
+    <!-- DARK column -->
+    <div class="col dark">
+      <h4>data-theme="dark" <span class="pill">DEFAULT</span></h4>
+      <table>
+        <thead><tr><th class="sw">·</th><th>Token</th><th>Resolves to</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="sw"><span class="chip" style="background:#0A0A0A"></span></td><td class="tok">--bg</td><td>--ink-950</td><td class="use">Page body</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#070707"></span></td><td class="tok">--bg-deep</td><td>--ink-footer</td><td class="use">Footer, sunken</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#111"></span></td><td class="tok">--surface</td><td>--ink-900</td><td class="use">Panels</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#0d0d0d"></span></td><td class="tok">--surface-card</td><td>--ink-card</td><td class="use">Canonical card</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#fff"></span></td><td class="tok">--fg</td><td>white/100</td><td class="use">Headings, key ink</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:rgba(255,255,255,.65)"></span></td><td class="tok">--fg-mute</td><td>white/65</td><td class="use">Body copy</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:rgba(255,255,255,.5)"></span></td><td class="tok">--fg-dim</td><td>white/50</td><td class="use">Kickers, labels</td></tr>
+          <tr><td class="sw"><span class="chip border-only"></span></td><td class="tok">--border</td><td>white/08</td><td class="use">Card hairlines</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- LIGHT column -->
+    <div class="col light">
+      <h4>data-theme="light"</h4>
+      <table>
+        <thead><tr><th class="sw">·</th><th>Token</th><th>Resolves to</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="sw"><span class="chip" style="background:#FAF7F2"></span></td><td class="tok">--bg</td><td>--ivory</td><td class="use">Page body</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#f0ece4"></span></td><td class="tok">--bg-deep</td><td>--ivory-3</td><td class="use">Footer, sunken</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#f6f4ef"></span></td><td class="tok">--surface</td><td>--ivory-2</td><td class="use">Panels</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#f6f4ef"></span></td><td class="tok">--surface-card</td><td>--ivory-2</td><td class="use">Canonical card</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:#0A0A0A"></span></td><td class="tok">--fg</td><td>ink/100</td><td class="use">Headings, key ink</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:rgba(10,10,10,.65)"></span></td><td class="tok">--fg-mute</td><td>ink/65</td><td class="use">Body copy</td></tr>
+          <tr><td class="sw"><span class="chip" style="background:rgba(10,10,10,.5)"></span></td><td class="tok">--fg-dim</td><td>ink/50</td><td class="use">Kickers, labels</td></tr>
+          <tr><td class="sw"><span class="chip border-only"></span></td><td class="tok">--border</td><td>ink/08</td><td class="use">Card hairlines</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

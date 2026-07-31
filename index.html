@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent as a Service (AaaS) — IndiaNIC</title>
+  <meta name="description" content="Agent as a Service (AaaS): Deploying the Autonomous Enterprise. Production-ready AI agents fully managed by IndiaNIC with AI Voice Presenter.">
+  
+  <!-- Theme Resolver Script -->
+  <script src="indianic-design-system/theme.js"></script>
+
+  <!-- Google Fonts: Inter, Inter Tight, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- IndiaNIC Design System Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Textures: Mesh Grid & Flame Radial Glow -->
+  <div class="bg-mesh-grid"></div>
+  <div class="radial-flame-glow"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="nav-header">
+    <div class="container">
+      <div class="nav-content">
+        <a href="#" onclick="goToSlide(0); return false;" class="brand-group">
+          <img id="brandLogoImg" class="brand-logo-img" src="indianic-design-system/assets/logo-on-dark.svg" alt="IndiaNIC">
+          <span id="slideBadgeTag" class="badge-tag">OVERVIEW PAGE</span>
+        </a>
+
+        <div class="nav-controls">
+          <!-- Slide Dropdown Switcher -->
+          <select id="slideSelect" class="slide-select" onchange="goToSlide(parseInt(this.value))">
+            <option value="0">Overview: Meaning & Approach</option>
+            <option value="1">Slide 01: Title Slide (Autonomous Enterprise)</option>
+            <option value="2">Slide 02: The Core Problem (In-House Platform Trap)</option>
+            <option value="3">Slide 03: The Solution (Introducing AaaS)</option>
+            <option value="4">Slide 04: Tech Stack Strategy (LangGraph & Cloud)</option>
+            <option value="5">Slide 05: Managed Model vs Ownership Matrix</option>
+            <option value="6">Slide 06: Operational Modules in Action</option>
+            <option value="7">Slide 07: Safety & Governance (HITL Dashboard)</option>
+            <option value="8">Slide 08: Engagement Model (4-Week Pilot)</option>
+          </select>
+
+          <!-- Voice Agent Header Quick Trigger -->
+          <button id="voiceHeaderBtn" class="theme-btn" onclick="toggleVoiceSpeech()" style="border-color: rgba(255,107,26,0.4); color: var(--flame);">
+            <span id="voiceHeaderIcon">▶</span> <span>Voice Agent</span>
+          </button>
+
+          <button id="themeToggle" class="theme-btn" onclick="toggleAppTheme()">
+            <span id="themeIcon">☀️</span> <span id="themeLabel">Light Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column;">
+
+    <!-- GLOBAL VOICE AGENT PRESENTER BANNER -->
+    <div class="container" style="padding-top: 1.5rem; padding-bottom: 0;">
+      <div class="voice-agent-banner">
+        <div class="voice-agent-left">
+          <div id="voiceAvatar" class="voice-avatar">
+            <div class="eq-bars">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+          </div>
+          <div>
+            <h4 class="voice-info-title">IndiaNIC AI Voice Presenter</h4>
+            <p id="voiceSubtitle" class="voice-info-subtitle">Auto-narrates slide content as you navigate</p>
+          </div>
+        </div>
+
+        <div class="voice-controls">
+          <button id="voicePlayBtn" onclick="toggleVoiceSpeech()" class="voice-btn">
+            <span id="voicePlayIcon">▶</span> <span id="voicePlayLabel">Play Voice</span>
+          </button>
+
+          <button onclick="toggleCaptions()" class="btn-outlined" style="padding: 0.5rem 1rem; font-size: 0.78rem;">
+            <span>💬 Captions</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Voice Subtitles & Captions Box -->
+      <div id="voiceCaptionBox" class="voice-caption-box">
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame); text-transform: uppercase; margin-right: 0.5rem;">[VOICE NARRATION TRANSCRIPT]:</span>
+        <span id="captionText">Voice Agent is active. Moving between slides will automatically narrate each slide continuously.</span>
+      </div>
+    </div>
+    
+    <!-- ============================================================
+         SLIDE 0: OVERVIEW PAGE (MEANING & APPROACH)
+         ============================================================ -->
+    <section id="slide-0" class="slide-section active-slide">
+      <div class="container">
+        <div class="mono-kicker">INTRODUCING AAAS · EST. 1998 · 27 YEARS OF EXCELLENCE</div>
+        <h1 class="hero-headline line-reveal">
+          <span>Agent as a Service: <span class="serif-italic shimmer-flame">upgrading</span> enterprise intelligence.</span>
+        </h1>
+
+        <!-- Delivery Pitch Quote Box -->
+        <div style="background: var(--surface-card); border: 1px solid var(--border); border-left: 4px solid var(--flame); border-radius: 16px; padding: 1.75rem 2.25rem; margin: 2rem 0 3rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--fg-mute); margin-bottom: 0.5rem;">— THE DELIVERY PITCH</div>
+          <p style="font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 500; color: var(--fg-strong); margin: 0; line-height: 1.5;">
+            "We don't just build your software; we build the autonomous workforce that runs inside it."
+          </p>
+        </div>
+
+        <!-- 3 Meaning Cards -->
+        <div class="card-grid-3">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            </div>
+            <h3 class="card-title">Embedded Upgrade Layer</h3>
+            <p class="card-desc">Agents operate directly inside your web apps, mobile apps, CRMs, and ERPs—retaining business context and executing native API actions.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="card-title">Fully Managed SLA Model</h3>
+            <p class="card-desc">Zero internal AI team needed. IndiaNIC handles design, API plumbing, guardrails, and ongoing prompt/model tuning under managed service contracts.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <h3 class="card-title">Action-Oriented Execution</h3>
+            <p class="card-desc">Moving beyond simple Q&A chatbots to real transactions—processing refunds, auditing invoices, and managing inventory reorders autonomously.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 3rem; display: flex; gap: 1.25rem;">
+          <button onclick="goToSlide(1)" class="btn-flame">Start Pitch Deck (Slide 1) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 1: TITLE SLIDE (AUTONOMOUS ENTERPRISE)
+         ============================================================ -->
+    <section id="slide-1" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">EST. 1998 · 500+ EXPERTS · AUTONOMOUS WORKFORCE LAYER</div>
+        <h1 class="hero-headline line-reveal">
+          <span>Agent as a Service (AaaS): Deploying the <span class="serif-italic shimmer-flame">autonomous</span> enterprise.</span>
+        </h1>
+        <p class="lede-text">
+          Production-ready AI agents that execute workflows inside your business systems — fully managed by IndiaNIC.
+        </p>
+
+        <!-- System Architecture Card -->
+        <div style="background: var(--surface-card); border: 1px solid var(--border); border-radius: 24px; padding: 2.25rem; margin: 3rem 0;">
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--fg-mute); margin-bottom: 1.5rem; letter-spacing: 0.08em;">
+            — SYSTEM ARCHITECTURE AT A GLANCE
+          </div>
+
+          <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">01. CLIENT DATA</div>
+              <div style="font-weight: 800; font-size: 1.1rem; margin-top: 0.25rem;">Enterprise APIs & DBs</div>
+              <div style="font-size: 0.82rem; color: var(--fg-mute); margin-top: 0.25rem;">Salesforce · SAP · Custom</div>
+            </div>
+
+            <div style="flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--flame); border-radius: 14px; padding: 1.25rem;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">02. ORCHESTRATION</div>
+              <div style="font-weight: 800; font-size: 1.1rem; margin-top: 0.25rem; color: var(--flame);">LangGraph / CrewAI</div>
+              <div style="font-size: 0.82rem; color: var(--fg-mute); margin-top: 0.25rem;">Multi-Agent Engine</div>
+            </div>
+
+            <div style="flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">03. CLOUD BACKBONE</div>
+              <div style="font-weight: 800; font-size: 1.1rem; margin-top: 0.25rem;">AWS Bedrock / Azure</div>
+              <div style="font-size: 0.82rem; color: var(--fg-mute); margin-top: 0.25rem;">Enterprise LLM Scaling</div>
+            </div>
+
+            <div style="flex: 1; min-width: 220px; background: rgba(255,107,26,0.06); border: 1px solid rgba(255,107,26,0.3); border-radius: 14px; padding: 1.25rem;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">04. INDIANIC GOVERNANCE</div>
+              <div style="font-weight: 800; font-size: 1.1rem; margin-top: 0.25rem; color: var(--fg-strong);">HITL Guardrails</div>
+              <div style="font-size: 0.82rem; color: var(--flame); margin-top: 0.25rem;">Human Approval Dashboard</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="goToSlide(2)" class="btn-flame">Next: The Core Problem →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 2: THE CORE PROBLEM (IN-HOUSE PLATFORM TRAP)
+         ============================================================ -->
+    <section id="slide-2" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">THE MARKET REALITY · IN-HOUSE PLATFORM TRAP</div>
+        <h1 class="hero-headline line-reveal">
+          <span>Building internal AI platforms creates endless <span class="serif-italic shimmer-flame">overhead.</span></span>
+        </h1>
+        <p class="lede-text">
+          Attempting to build an internal AI agent platform from scratch requires heavy R&D, constant prompt tuning, and specialized talent that distracts from your core business.
+        </p>
+
+        <!-- Split 2-Column Comparison -->
+        <div class="card-grid-2">
+          <!-- Expectation Card -->
+          <div class="card">
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--fg-mute); margin-bottom: 0.5rem;">01. THE EXPECTATION</div>
+            <h3 class="card-title">Idealized Autonomous Flow</h3>
+            <p class="card-desc">Clients expect instant plug-and-play AI intelligence, zero maintenance, and infinite enterprise capability out of the box.</p>
+          </div>
+
+          <!-- Reality Card -->
+          <div class="card" style="border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.03);">
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: #EF4444; margin-bottom: 0.5rem;">02. THE DEMO TRAP (DIY REALITY)</div>
+            <h3 class="card-title" style="color: #EF4444;">High Overhead & Broken Scripts</h3>
+            <ul style="margin: 0; padding-left: 1.25rem; color: var(--fg-mute); line-height: 1.8;">
+              <li><strong>Heavy R&D Costs:</strong> Dedicated prompt engineers & MLOps team required.</li>
+              <li><strong>Fragile Integrations:</strong> Custom agent scripts break on internal API updates.</li>
+              <li><strong>Hallucination Risks:</strong> Unchecked agent actions create compliance & data leaks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button onclick="goToSlide(3)" class="btn-flame">Next: The Solution →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 3: THE SOLUTION (INTRODUCING AAAS)
+         ============================================================ -->
+    <section id="slide-3" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">THE SOLUTION · EMBEDDED DIGITAL WORKERS</div>
+        <h1 class="hero-headline line-reveal">
+          <span>AI agents that work inside your business systems, <span class="serif-italic shimmer-flame">not</span> outside them.</span>
+        </h1>
+        <p class="lede-text">
+          We design, deploy, and manage production-ready agents tailored to your exact workflows. Zero infrastructure for you to maintain.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="card">
+            <h3 class="card-title">Embedded Execution</h3>
+            <p class="card-desc">Agents operate directly within existing databases, microservices, and APIs—eliminating context switching.</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">End-to-End SLA</h3>
+            <p class="card-desc">IndiaNIC handles prompt tuning, guardrail updates, API maintenance, and model evaluation under guaranteed performance SLAs.</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Zero Overhead</h3>
+            <p class="card-desc">No internal AI engineering team needed. Pay predictable operating costs for high-impact autonomous outcomes.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button onclick="goToSlide(4)" class="btn-flame">Next: Tech Stack Strategy →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 4: TECH STACK STRATEGY
+         ============================================================ -->
+    <section id="slide-4" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">ARCHITECTURE · ORCHESTRATION & INTEGRATION</div>
+        <h1 class="hero-headline line-reveal">
+          <span>How we build without <span class="serif-italic shimmer-flame">reinventing</span> the wheel.</span>
+        </h1>
+        <p class="lede-text">
+          Speed to Value. We leverage industry-standard AI ecosystems combined with IndiaNIC’s custom integration framework for enterprise-grade security and deterministic outcomes.
+        </p>
+
+        <!-- 4 Architecture Layers -->
+        <div style="margin: 2.5rem 0;">
+          <div class="arch-layer-box">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">LAYER 1</span>
+              <h4 style="margin: 0.2rem 0; font-size: 1.15rem; font-weight: 800;">Client Enterprise Data & APIs</h4>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--fg-mute);">Salesforce, SAP, PostgreSQL, HubSpot, REST/GraphQL microservices</p>
+            </div>
+            <div style="display: flex; gap: 0.4rem;"><span class="tech-tag">REST</span><span class="tech-tag">GraphQL</span><span class="tech-tag">PostgreSQL</span></div>
+          </div>
+
+          <div class="arch-layer-box">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">LAYER 2</span>
+              <h4 style="margin: 0.2rem 0; font-size: 1.15rem; font-weight: 800;">Agent Orchestration Engine</h4>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--fg-mute);">LangGraph (cyclic, stateful workflows) & CrewAI (role-based multi-agent collaboration)</p>
+            </div>
+            <div style="display: flex; gap: 0.4rem;"><span class="tech-tag">LangGraph</span><span class="tech-tag">CrewAI</span></div>
+          </div>
+
+          <div class="arch-layer-box">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">LAYER 3</span>
+              <h4 style="margin: 0.2rem 0; font-size: 1.15rem; font-weight: 800;">Cloud Backbone Infrastructure</h4>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--fg-mute);">AWS Bedrock Agents, Azure OpenAI Assistants API, Google Vertex AI</p>
+            </div>
+            <div style="display: flex; gap: 0.4rem;"><span class="tech-tag">AWS Bedrock</span><span class="tech-tag">Azure</span></div>
+          </div>
+
+          <div class="arch-layer-box" style="border-color: rgba(255,107,26,0.4); background: rgba(255,107,26,0.03);">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">LAYER 4</span>
+              <h4 style="margin: 0.2rem 0; font-size: 1.15rem; font-weight: 800;">IndiaNIC Security & HITL Dashboard</h4>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--fg-mute);">Deterministic permission boundaries, audit logging, and Human-in-the-Loop validation</p>
+            </div>
+            <div style="display: flex; gap: 0.4rem;"><span class="tech-tag" style="border-color: var(--flame); color: var(--flame);">HITL Dashboard</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="goToSlide(5)" class="btn-flame">Next: Managed Model Matrix →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 5: MANAGED MODEL VS OWNERSHIP MATRIX
+         ============================================================ -->
+    <section id="slide-5" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">BUSINESS MODEL · MANAGED SERVICES VS OWNERSHIP</div>
+        <h1 class="hero-headline line-reveal">
+          <span>The managed model versus <span class="serif-italic shimmer-flame">in-house</span> ownership.</span>
+        </h1>
+        <p class="lede-text">
+          Why spend millions constructing internal agent infrastructure when you can deploy managed, outcome-focused digital workers in weeks?
+        </p>
+
+        <!-- Matrix Table -->
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Dimension / Metric</th>
+                <th class="col-bad">In-House Ownership Trap</th>
+                <th class="col-good">IndiaNIC Managed AaaS Model</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Capital Expense</strong></td>
+                <td>Heavy upfront R&D, infrastructure setup & talent acquisition</td>
+                <td class="cell-good">Predictable monthly operating model (OPEX)</td>
+              </tr>
+              <tr>
+                <td><strong>Talent & Maintenance</strong></td>
+                <td>Requires dedicated prompt engineers & MLOps team</td>
+                <td class="cell-good">Fully managed engineering, tuning & updates included</td>
+              </tr>
+              <tr>
+                <td><strong>Deployment Speed</strong></td>
+                <td>9 to 18 months of internal platform building</td>
+                <td class="cell-good">4-week rapid pilot to production deployment</td>
+              </tr>
+              <tr>
+                <td><strong>Reliability & Safety</strong></td>
+                <td>High risk of prompt drift, hallucination & security gaps</td>
+                <td class="cell-good">Built-in deterministic guardrails & clear accountability</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="goToSlide(6)" class="btn-flame">Next: Operational Modules →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 6: OPERATIONAL MODULES IN ACTION
+         ============================================================ -->
+    <section id="slide-6" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">CORE MODULES · ENTERPRISE DEPLOYMENT PATHS</div>
+        <h1 class="hero-headline line-reveal">
+          <span>Autonomous digital workers for every <span class="serif-italic shimmer-flame">business</span> unit.</span>
+        </h1>
+        <p class="lede-text">
+          Highlighting real execution paths where every decision is traceable, audited, and connected directly to enterprise tools.
+        </p>
+
+        <div class="card-grid-2">
+          <!-- Module 1 -->
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">MODULE 01 · OPS & SUPPLY CHAIN</span>
+            <h3 class="card-title" style="margin-top: 0.5rem;">Logistics & Inventory Coordinator</h3>
+            <p class="card-desc">Monitors inventory levels across databases, automatically negotiates or places reorders via vendor APIs when stock is low, and flags supply chain anomalies.</p>
+            <div class="tech-tag-row"><span class="tech-tag">SAP</span><span class="tech-tag">Oracle SCM</span><span class="tech-tag">Shopify Plus</span></div>
+          </div>
+
+          <!-- Module 2 -->
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">MODULE 02 · CUSTOMER EXPERIENCE</span>
+            <h3 class="card-title" style="margin-top: 0.5rem;">Action-Oriented Resolution Agent</h3>
+            <p class="card-desc">Reads incoming support tickets, authenticates user data against CRM, interacts with payment gateways to process valid refunds, and updates account status.</p>
+            <div class="tech-tag-row"><span class="tech-tag">Zendesk</span><span class="tech-tag">Salesforce</span><span class="tech-tag">Stripe</span></div>
+          </div>
+
+          <!-- Module 3 -->
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">MODULE 03 · FINANCE & LEGAL</span>
+            <h3 class="card-title" style="margin-top: 0.5rem;">Auditing & Compliance Agent</h3>
+            <p class="card-desc">Scans incoming invoices, reconciles them with purchase orders, cross-references vendor contracts for compliance, and queues verified payments for human sign-off.</p>
+            <div class="tech-tag-row"><span class="tech-tag">QuickBooks</span><span class="tech-tag">NetSuite</span><span class="tech-tag">DocuSign</span></div>
+          </div>
+
+          <!-- Module 4 -->
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">MODULE 04 · SALES & MARKETING</span>
+            <h3 class="card-title" style="margin-top: 0.5rem;">Market Intelligence & Lead Router</h3>
+            <p class="card-desc">Scans web data, intent signals, and CRM history to score leads, drafts hyper-personalized outreach sequences, and updates CRM pipelines based on replies.</p>
+            <div class="tech-tag-row"><span class="tech-tag">Salesforce</span><span class="tech-tag">HubSpot</span><span class="tech-tag">Apollo</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="goToSlide(7)" class="btn-flame">Next: Safety & Governance →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 7: SAFETY, GOVERNANCE & HITL
+         ============================================================ -->
+    <section id="slide-7" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">GOVERNANCE & SAFETY · TRUST & COMPLIANCE</div>
+        <h1 class="hero-headline line-reveal">
+          <span>Autonomous speed with complete <span class="serif-italic shimmer-flame">human</span> oversight.</span>
+        </h1>
+        <p class="lede-text">
+          Reliability you can measure. Agents operate within strict permission boundaries. For high-stakes operations, the system pauses and requests human validation.
+        </p>
+
+        <!-- Dashboard Mockup -->
+        <div style="background: var(--surface-card); border: 1px solid var(--border); border-radius: 24px; padding: 2.25rem; margin: 2.5rem 0; box-shadow: var(--shadow-card);">
+          <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+            <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--flame); background: rgba(255, 107, 26, 0.1); border: 1px solid rgba(255, 107, 26, 0.3); padding: 0.35rem 0.85rem; border-radius: 9999px;">
+              <span class="avail-dot"></span>
+              <span>PAUSED FOR HUMAN APPROVAL</span>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-mute);">Agent ID: #AGNT-7821 (Finance Bot)</div>
+          </div>
+
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Vendor Wire Payment Request ($4,850.00 -> Acme Corp)</h3>
+          <p style="font-size: 0.95rem; color: var(--fg-mute); margin-bottom: 1.5rem;">
+            Audit Check: Invoice matched with PO #9910. Contract terms verified compliant. Exceeds auto-approval threshold ($1,000.00).
+          </p>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn-flame" style="padding: 0.65rem 1.5rem; font-size: 0.9rem;">Approve & Execute →</button>
+            <button class="btn-outlined" style="padding: 0.65rem 1.5rem; font-size: 0.9rem;">Reject / Escalate</button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button onclick="goToSlide(8)" class="btn-flame">Next: Engagement Model →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SLIDE 8: ENGAGEMENT MODEL & NEXT STEPS
+         ============================================================ -->
+    <section id="slide-8" class="slide-section">
+      <div class="container">
+        <div class="mono-kicker">ENGAGEMENT MODEL · 4-WEEK PILOT JOURNEY</div>
+        <h1 class="hero-headline line-reveal">
+          <span>Start with a 4-week <span class="serif-italic shimmer-flame">pilot.</span> Measure ROI before scaling.</span>
+        </h1>
+        <p class="lede-text">
+          Identify one high-impact workflow, see the agent interact with your real APIs, and prove the business value before enterprise-wide deployment.
+        </p>
+
+        <!-- 4-Week Timeline Cards -->
+        <div class="card-grid-4">
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">WEEK 01</span>
+            <h3 class="card-title" style="margin-top: 0.4rem; font-size: 1.15rem;">01. Discovery & Audit</h3>
+            <p class="card-desc">Map internal business processes, select 1 target high-ROI use case, and outline API integrations.</p>
+          </div>
+
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">WEEK 02</span>
+            <h3 class="card-title" style="margin-top: 0.4rem; font-size: 1.15rem;">02. Architecture & Safety</h3>
+            <p class="card-desc">Define agent roles, tool permissions, safety guardrails, and HITL approval thresholds.</p>
+          </div>
+
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">WEEK 03</span>
+            <h3 class="card-title" style="margin-top: 0.4rem; font-size: 1.15rem;">03. Rapid Prototype</h3>
+            <p class="card-desc">Wire agent orchestration engine (LangGraph/CrewAI) with cloud backend and simulate transactions.</p>
+          </div>
+
+          <div class="card">
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--flame);">WEEK 04</span>
+            <h3 class="card-title" style="margin-top: 0.4rem; font-size: 1.15rem;">04. Scaled Production</h3>
+            <p class="card-desc">Deploy into sandbox/staging, connect real APIs, monitor HITL metrics, and evaluate production readiness.</p>
+          </div>
+        </div>
+
+        <!-- CTA Callout Card -->
+        <div style="background: var(--surface-card); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; margin-top: 2.5rem; text-align: center;">
+          <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;">Ready to deploy your autonomous digital workforce?</h3>
+          <p style="font-size: 1.05rem; color: var(--fg-mute); margin-bottom: 1.5rem;">Schedule a 30-minute discovery call with IndiaNIC's AI Solutions Team.</p>
+          <a href="mailto:hello@indianic.com" class="btn-flame">Get a Free AI Consultation →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER NAVIGATION DECK CONTROL -->
+  <footer class="slide-footer-nav">
+    <div class="container">
+      <div class="footer-nav-content">
+        <button id="prevBtn" onclick="prevSlide()" class="btn-outlined" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+          ← Previous
+        </button>
+
+        <!-- Pagination Dots -->
+        <div class="dots-pagination" id="dotsContainer">
+          <!-- Generated via JS -->
+        </div>
+
+        <button id="nextBtn" onclick="nextSlide()" class="btn-flame" style="padding: 0.5rem 1.25rem; font-size: 0.85rem;">
+          Next →
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONTROLLER & CLEAR FEMALE VOICE SYNTHESIS ENGINE -->
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 9;
+    let isSpeaking = false;
+    let isAutoVoiceActive = false;
+    let isCaptionsVisible = false;
+
+    const slideBadgeLabels = [
+      'OVERVIEW PAGE',
+      'SLIDE 01 / 08',
+      'SLIDE 02 / 08',
+      'SLIDE 03 / 08',
+      'SLIDE 04 / 08',
+      'SLIDE 05 / 08',
+      'SLIDE 06 / 08',
+      'SLIDE 07 / 08',
+      'SLIDE 08 / 08'
+    ];
+
+    // Executive Voice Scripts (Natural Pacing & Conversational Tone)
+    const voiceScripts = [
+      /* Slide 0: Overview */
+      "Welcome to Agent as a Service by IndiaNIC. For over twenty-seven years, IndiaNIC has delivered enterprise software across three thousand clients worldwide. Today, we are introducing Agent as a Service—not as a separate standalone product, but as an intelligent upgrade layer embedded directly into your core CRMs, ERPs, and custom applications. We don't just build your software; we build the autonomous workforce that runs inside it. Under our fully managed SLA, IndiaNIC handles prompt engineering, API plumbing, guardrails, and ongoing optimization—eliminating the need for you to hire an internal AI team.",
+
+      /* Slide 1: Title */
+      "Slide 1 outlines our core vision: Deploying the Autonomous Enterprise. Production-ready AI agents execute complex workflows natively inside your existing software infrastructure. Looking at our system architecture, enterprise databases and APIs connect seamlessly to our multi-agent orchestration engine powered by LangGraph and CrewAI. Backed by scalable cloud infrastructure like AWS Bedrock and Azure OpenAI, IndiaNIC enforces strict security boundaries and Human-in-the-Loop governance dashboards, ensuring every decision path is traceable and audited.",
+
+      /* Slide 2: The Problem */
+      "Slide 2 addresses the market reality: The In-House Platform Trap. Attempting to build an internal AI agent platform from scratch creates massive R and D overhead and operational bottlenecks. While the expectation is smooth automation out of the box, the reality of DIY development is fragile custom agent scripts that break on API updates, and high compliance risks from unchecked hallucinations. Building an in-house agent platform distracts engineering teams from your core business.",
+
+      /* Slide 3: The Solution */
+      "Slide 3 introduces IndiaNIC's solution: AI agents that work inside your business systems, not outside them. By embedding execution directly into your existing databases and microservices, we eliminate context switching. Under our managed SLA model, IndiaNIC maintains end-to-end responsibility for model tuning, guardrail updates, and guaranteed performance SLAs, delivering zero-overhead automation.",
+
+      /* Slide 4: Tech Stack Strategy */
+      "Slide 4 details how we build without reinventing the wheel. Building an AI platform from scratch is an engineering trap. IndiaNIC acts as the Orchestrator and Integrator. Layer 1 integrates your enterprise APIs. Layer 2 leverages mature open-source frameworks like LangGraph for cyclic workflows and CrewAI for multi-agent collaboration. Layer 3 utilizes AWS Bedrock and Azure OpenAI for SOC2-compliant scaling. Layer 4 adds IndiaNIC's proprietary guardrails and Human-in-the-Loop dashboards.",
+
+      /* Slide 5: Managed Model Matrix */
+      "Slide 5 presents the financial and operational comparison. In-house ownership requires heavy upfront capital, specialized MLOps teams, twelve to eighteen months of development, and high risk of prompt drift. IndiaNIC's Managed AaaS delivers a predictable monthly operating model, rapid four-week pilot deployment, fully managed updates, and built-in deterministic guardrails with guaranteed accountability.",
+
+      /* Slide 6: Operational Modules */
+      "Slide 6 demonstrates AaaS across four core enterprise business units. In Operations and Supply Chain, our Logistics Coordinator monitors database stock and auto-places vendor reorders via SAP and Shopify. In Customer Experience, our Resolution Agent authenticates CRM data and processes valid refunds via Stripe. In Finance and Legal, our Compliance Agent reconciles invoices against POs in NetSuite. In Sales and Marketing, our Lead Router scores intent signals and manages CRM pipelines.",
+
+      /* Slide 7: Safety & Governance */
+      "Slide 7 highlights safety and governance. Autonomous speed is paired with complete human oversight. Agents operate within deterministic permission boundaries. For high-stakes operations—such as wire payments exceeding threshold limits—the system automatically pauses execution and routes an approval card to human managers via our Human-in-the-Loop dashboard.",
+
+      /* Slide 8: Engagement Model */
+      "Slide 8 outlines your journey: a four-week rapid pilot. Week 1 audits your workflows and selects a high-ROI target case. Week 2 establishes architecture, safety guardrails, and HITL thresholds. Week 3 prototypes the multi-agent engine with cloud backbones. Week 4 deploys a live pilot in staging to measure real ROI before enterprise scaling. Schedule a thirty-minute discovery call with IndiaNIC's AI Solutions Team to get started."
+    ];
+
+    function initDots() {
+      const container = document.getElementById('dotsContainer');
+      container.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = `dot-btn ${i === currentSlide ? 'active-dot' : ''}`;
+        dot.onclick = () => goToSlide(i);
+        dot.setAttribute('title', slideBadgeLabels[i]);
+        container.appendChild(dot);
+      }
+    }
+
+    // Programmatically selects a clear Female English Voice
+    function getFemaleEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+
+      // High quality Female English Voice preferences
+      const femaleNames = [
+        'Samantha', 'Serena', 'Karen', 'Victoria', 'Zira', 'Jenny', 
+        'Google US English', 'Google UK English Female', 'Ava', 'Veena', 'Fiona', 'Moira', 'Allison'
+      ];
+
+      for (const name of femaleNames) {
+        const match = englishVoices.find(v => v.name.includes(name));
+        if (match) return match;
+      }
+
+      const femaleKeywordMatch = englishVoices.find(v => v.name.toLowerCase().includes('female'));
+      if (femaleKeywordMatch) return femaleKeywordMatch;
+
+      return englishVoices[0] || voices[0];
+    }
+
+    // Gentle Futuristic AI Startup Chime
+    function playAIChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15);
+
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.35);
+      } catch(e) {}
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      
+      const wasAutoVoiceOn = isAutoVoiceActive || isSpeaking;
+
+      stopVoiceSpeech(false);
+
+      const active = document.querySelector('.slide-section.active-slide');
+      if (active) active.classList.remove('active-slide');
+
+      currentSlide = index;
+      const target = document.getElementById(`slide-${currentSlide}`);
+      if (target) target.classList.add('active-slide');
+
+      const headline = target ? target.querySelector('.line-reveal > span') : null;
+      if (headline) {
+        headline.style.animation = 'none';
+        headline.offsetHeight;
+        headline.style.animation = 'line-slide-up var(--dur-line) var(--ease-house) forwards';
+      }
+
+      document.getElementById('slideSelect').value = currentSlide;
+      document.getElementById('slideBadgeTag').textContent = slideBadgeLabels[currentSlide];
+      document.getElementById('voiceSubtitle').textContent = `Executive Voice Overview for ${slideBadgeLabels[currentSlide]}`;
+      document.getElementById('captionText').textContent = voiceScripts[currentSlide];
+
+      const dots = document.querySelectorAll('.dot-btn');
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) dot.classList.add('active-dot');
+        else dot.classList.remove('active-dot');
+      });
+
+      document.getElementById('prevBtn').disabled = (currentSlide === 0);
+      document.getElementById('prevBtn').style.opacity = (currentSlide === 0) ? '0.5' : '1';
+      document.getElementById('nextBtn').disabled = (currentSlide === totalSlides - 1);
+      document.getElementById('nextBtn').style.opacity = (currentSlide === totalSlides - 1) ? '0.5' : '1';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Auto-narrate next slide continuously
+      if (wasAutoVoiceOn) {
+        isAutoVoiceActive = true;
+        setTimeout(() => {
+          startVoiceSpeech();
+        }, 300);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    /* ── VOICE AGENT FEMALE EXECUTIVE SYNTHESIS CONTROLLER ───────── */
+    function toggleVoiceSpeech() {
+      if (isSpeaking) {
+        stopVoiceSpeech(true);
+      } else {
+        isAutoVoiceActive = true;
+        startVoiceSpeech();
+      }
+    }
+
+    function startVoiceSpeech() {
+      if (!('speechSynthesis' in window)) {
+        alert("Text-to-Speech is not supported in your browser. Please view the captions transcript.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      playAIChime();
+
+      const scriptText = voiceScripts[currentSlide];
+      const utterance = new SpeechSynthesisUtterance(scriptText);
+      
+      // Fixed Decided Speed & Natural Pitch for Clear Female English Delivery
+      utterance.rate = 0.92;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      const chosenFemaleVoice = getFemaleEnglishVoice();
+      if (chosenFemaleVoice) utterance.voice = chosenFemaleVoice;
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('voiceAvatar').classList.add('is-speaking');
+        document.getElementById('voicePlayIcon').textContent = '⏸';
+        document.getElementById('voicePlayLabel').textContent = 'Pause Voice';
+        document.getElementById('voiceHeaderIcon').textContent = '⏸';
+      };
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        document.getElementById('voiceAvatar').classList.remove('is-speaking');
+        document.getElementById('voicePlayIcon').textContent = '▶';
+        document.getElementById('voicePlayLabel').textContent = 'Play Voice';
+        document.getElementById('voiceHeaderIcon').textContent = '▶';
+      };
+
+      utterance.onerror = () => {
+        isSpeaking = false;
+        document.getElementById('voiceAvatar').classList.remove('is-speaking');
+        document.getElementById('voicePlayIcon').textContent = '▶';
+        document.getElementById('voicePlayLabel').textContent = 'Play Voice';
+        document.getElementById('voiceHeaderIcon').textContent = '▶';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopVoiceSpeech(userExplicitPause = false) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      if (userExplicitPause) {
+        isAutoVoiceActive = false;
+      }
+      document.getElementById('voiceAvatar').classList.remove('is-speaking');
+      document.getElementById('voicePlayIcon').textContent = '▶';
+      document.getElementById('voicePlayLabel').textContent = 'Play Voice';
+      document.getElementById('voiceHeaderIcon').textContent = '▶';
+    }
+
+    function toggleCaptions() {
+      isCaptionsVisible = !isCaptionsVisible;
+      const captionBox = document.getElementById('voiceCaptionBox');
+      if (isCaptionsVisible) {
+        captionBox.classList.add('active-caption');
+      } else {
+        captionBox.classList.remove('active-caption');
+      }
+    }
+
+    // Keyboard Controls
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+      if (e.key === ' ') {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          toggleVoiceSpeech();
+        }
+      }
+    });
+
+    // Theme Toggle Functionality
+    function toggleAppTheme() {
+      if (window.indianicTheme) {
+        window.indianicTheme.toggleTheme();
+      } else {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        updateThemeUI(next);
+      }
+    }
+
+    function updateThemeUI(theme) {
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      const logo = document.getElementById('brandLogoImg');
+      if (theme === 'light') {
+        if (icon) icon.textContent = '🌙';
+        if (label) label.textContent = 'Dark Mode';
+        if (logo) logo.src = 'indianic-design-system/assets/logo-on-light.svg';
+      } else {
+        if (icon) icon.textContent = '☀️';
+        if (label) label.textContent = 'Light Mode';
+        if (logo) logo.src = 'indianic-design-system/assets/logo-on-dark.svg';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDots();
+      goToSlide(0);
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => { getFemaleEnglishVoice(); };
+      }
+
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      updateThemeUI(current);
+
+      if (window.indianicTheme && typeof window.indianicTheme.onChange === 'function') {
+        window.indianicTheme.onChange((newTheme) => {
+          updateThemeUI(newTheme);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

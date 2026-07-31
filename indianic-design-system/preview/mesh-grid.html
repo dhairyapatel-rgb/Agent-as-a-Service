@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero mesh + flame glow + grain</title>
+<link rel="stylesheet" href="_base.css">
+<style></style>
+</head>
+<body>
+<div class="card">
+
+  <div style="position: relative; width: 100%; min-height: 220px; overflow: hidden; border-radius: 12px; background: var(--ink-950); padding: 20px;">
+    <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(ellipse 80% 65% at 50% 45%, black, transparent 70%);"></div>
+    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255,107,26,0.22), transparent 60%);"></div>
+    <div style="position: absolute; inset: 0; background-image: url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.35'/></svg>&quot;); opacity: 0.07; mix-blend-mode: overlay;"></div>
+    <div style="position: relative; z-index: 1;">
+      <div class="kicker">— MESH 56PX + RADIAL FLAME GLOW + 6% NOISE OVERLAY</div>
+      <div style="font-family: var(--font-display); font-weight: 800; font-size: 42px; letter-spacing: -0.035em; line-height: 0.9; margin-top: 14px;">
+        Ideas into<br>
+        <span style="background: linear-gradient(90deg, var(--flame), var(--flame-2), #FFD7A8, var(--flame-2), var(--flame)); -webkit-background-clip: text; background-clip: text; color: transparent;">AI-powered</span><br>
+        businesses.
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

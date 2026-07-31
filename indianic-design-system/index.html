@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndiaNIC — Design System</title>
+<link rel="icon" href="assets/symbol-on-dark.svg">
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="index.css">
+<script src="theme.js"></script>
+</head>
+<body>
+
+<!-- ── Top pill nav ──────────────────────────────────────── -->
+<nav class="topnav" aria-label="Primary">
+  <a class="brand" href="#overview">
+    <span class="sym">i.</span>
+    <span>Design&nbsp;System · v1</span>
+  </a>
+  <div class="links">
+    <a href="#overview">Overview</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#components">Components</a>
+    <a href="#theme">Theme</a>
+    <a href="#factsheets">Fact&nbsp;sheets</a>
+  </div>
+  <div class="right">
+    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle dark / light mode">
+      <span class="ic"></span><span>Dark</span>
+    </button>
+    <div class="dl-wrap">
+      <button type="button" id="dlBtn" class="dl-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="dlMenu">
+        <svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        <span>Get</span>
+      </button>
+
+      <div class="dl-menu" id="dlMenu" role="dialog" aria-modal="false" aria-labelledby="dlMenuTitle" hidden>
+        <header class="dl-head">
+          <div class="dl-eyebrow">— DISTRIBUTION</div>
+          <h3 id="dlMenuTitle">Are you a Claude Code team member<br>at <em>IndiaNIC</em>?</h3>
+          <p class="dl-sub">Use this prompt — your agent will fetch the system and implement the relevant pieces.</p>
+        </header>
+
+        <pre class="dl-terminal" id="dlPrompt" aria-label="Claude Code prompt">> Fetch this design file, read its readme, and implement
+  the relevant aspects of the design.
+  <span class="dl-kw">https://api.anthropic.com/v1/design/h/f_TsqAl19niBD6PdYruAlg</span></pre>
+
+        <div class="dl-actions">
+          <button type="button" id="dlCopy" class="dl-copy">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span class="dl-copy-label">Copy command</span>
+          </button>
+        </div>
+
+        <div class="dl-sep"><span>— OPTIONS</span></div>
+
+        <a class="dl-alt" id="dlZip" href="indianic-design-system.zip" download>
+          <span class="dl-alt-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <span class="dl-alt-body">
+            <span class="dl-alt-ttl">Download zip bundle instead</span>
+            <span class="dl-alt-dsc">Use it in any project with any AI coding tool / CLI — drop it into your agent's chat manually.</span>
+          </span>
+          <svg class="dl-alt-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ──────────────────────────────────────────────── -->
+<section class="hero" id="overview">
+  <div class="mesh"></div>
+  <div class="glow"></div>
+  <div class="container hero-inner">
+    <div class="eyebrow">
+      <span class="bar"></span>
+      <span>— DESIGN SYSTEM · BRAND · v1.0 · EXTRACTED FROM PRODUCTION</span>
+    </div>
+    <h1>
+      Built for the team.<br>
+      <em>Use</em> anywhere.
+    </h1>
+    <p class="lede">
+      Every token, every component, every governing rule for writing in the IndiaNIC voice — pulled from the production marketing site and packaged as <strong>a single offline gallery</strong>. Toggle dark / light to see the whole system flip. Grep the fact sheets before writing a headline.
+    </p>
+    <div class="meta">
+      <div class="item">35+ <b>preview cards</b></div>
+      <div class="item">6 <b>fact sheets</b></div>
+      <div class="item">2 <b>themes</b> · 1 set of tokens</div>
+      <div class="item">5 <b>typefaces</b> · 1 brand accent</div>
+      <div class="item">Built <b>since 1998</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About cards: what's in here / how to use ───────────── -->
+<section class="section" id="about">
+  <div class="container">
+    <span class="kicker">— WHAT'S INSIDE</span>
+    <h2 class="section-title">A complete system,<br><em>portable</em> by design.</h2>
+    <p class="section-lede" style="max-width: 44rem; margin-top: 16px;">
+      Drop <code style="font-family:var(--font-mono);font-size:.95em;background:var(--surface);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">colors_and_type.css</code> and <code style="font-family:var(--font-mono);font-size:.95em;background:var(--surface);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">theme.js</code> into any HTML page and you've got the dark / light token system, the type ramp, and the brand accent. The previews below show what each piece looks like, in either mode.
+    </p>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <div class="num">01</div>
+        <h3>Drop in two files</h3>
+        <p>Link <code>colors_and_type.css</code> in <code>&lt;head&gt;</code> for tokens, then <code>theme.js</code> right after for the toggle helper.</p>
+        <span class="kbd">&lt;link&gt; + &lt;script&gt;</span>
+      </article>
+      <article class="about-card">
+        <div class="num">02</div>
+        <h3>Consume semantic tokens</h3>
+        <p>Use <code>var(--bg)</code>, <code>var(--surface)</code>, <code>var(--fg)</code>, <code>var(--border)</code> in your CSS. They flip automatically when the theme changes.</p>
+        <span class="kbd">data-theme</span>
+      </article>
+      <article class="about-card">
+        <div class="num">03</div>
+        <h3>Wire the toggle</h3>
+        <p>Call <code>indianicTheme.mountToggle()</code> or build your own. Either way, the choice persists across reloads and tabs.</p>
+        <span class="kbd">mountToggle()</span>
+      </article>
+      <article class="about-card">
+        <div class="num">04</div>
+        <h3>Grep the fact sheets</h3>
+        <p>Before writing a single headline or CTA, read <code>voice-and-tone.md</code>. The signature italic-counterweight pattern is non-negotiable.</p>
+        <span class="kbd">fact-sheets/</span>
+      </article>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <pre class="codeblock">
+<span class="com">&lt;!-- 1. tokens + theme helper --&gt;</span>
+<span class="tag">&lt;link</span> rel=<span class="str">"stylesheet"</span> href=<span class="str">"colors_and_type.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;script</span> src=<span class="str">"theme.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="com">&lt;!-- 2. your markup, using semantic tokens --&gt;</span>
+<span class="tag">&lt;article</span> style=<span class="str">"background: var(--surface-card); color: var(--fg); border: 1px solid var(--border);"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Built for outcomes. <span class="tag">&lt;em&gt;</span>Proven at scale.<span class="tag">&lt;/em&gt;&lt;/h2&gt;</span>
+<span class="tag">&lt;/article&gt;</span>
+
+<span class="com">// 3. wire a toggle (optional — pre-built pill button)</span>
+indianicTheme.mountToggle({ placement: <span class="str">'br'</span> });</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOKENS ────────────────────────────────────────────── -->
+<section class="section" id="tokens">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="kicker">— TOKENS</span>
+        <h2 class="section-title">Type. Colour.<br><em>Spacing</em>.</h2>
+      </div>
+      <p class="section-lede">
+        The atomic ramps. Type uses fluid <code>clamp()</code> targets throughout. Colour is dark-first with an ivory counterpart. Spacing is 8-pt with editorial extension.
+      </p>
+    </div>
+
+    <span class="kicker" style="margin-top: 32px;">— TYPE</span>
+    <div class="card-grid cols-3" id="grid-type"></div>
+
+    <span class="kicker" style="margin-top: 64px;">— COLOURS</span>
+    <div class="card-grid" id="grid-colors"></div>
+
+    <span class="kicker" style="margin-top: 64px;">— SPACING · RADII · TEXTURE</span>
+    <div class="card-grid" id="grid-spacing"></div>
+  </div>
+</section>
+
+<!-- ── COMPONENTS ────────────────────────────────────────── -->
+<section class="section" id="components">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="kicker">— COMPONENTS</span>
+        <h2 class="section-title">Cards, CTAs,<br>and a <em>magazine</em> nav.</h2>
+      </div>
+      <p class="section-lede">
+        Every component is built on the semantic tokens above, so the same markup renders in either mode. Hover any preview to see the live state — they're real iframes, not screenshots.
+      </p>
+    </div>
+
+    <div class="card-grid" id="grid-components"></div>
+  </div>
+</section>
+
+<!-- ── THEME ─────────────────────────────────────────────── -->
+<section class="section" id="theme">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="kicker">— THEME LAYER</span>
+        <h2 class="section-title">One toggle.<br><em>Everything</em> flips.</h2>
+      </div>
+      <p class="section-lede">
+        Set <code>data-theme="dark"</code> or <code>"light"</code> on <code>&lt;html&gt;</code> and every component re-renders. The brand stays constant — same flame, same shadow language, same type ramp.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="preview-card" style="grid-column: 1 / -1;">
+        <div class="frame" style="height: 360px;">
+          <iframe loading="lazy" src="preview/theme-modes.html" title="Theme modes"></iframe>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="ttl">Theme modes — side by side</div>
+            <div class="sub">Dark default vs light · same semantic tokens</div>
+          </div>
+          <div class="num">A</div>
+        </div>
+      </div>
+      <div class="preview-card">
+        <div class="frame" style="height: 460px;">
+          <iframe loading="lazy" src="preview/theme-tokens.html" title="Theme tokens"></iframe>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="ttl">Semantic token reference</div>
+            <div class="sub">Same names, different resolved values</div>
+          </div>
+          <div class="num">B</div>
+        </div>
+      </div>
+      <div class="preview-card">
+        <div class="frame" style="height: 380px;">
+          <iframe loading="lazy" src="preview/theme-toggle.html" title="Theme toggle"></iframe>
+        </div>
+        <div class="meta">
+          <div>
+            <div class="ttl">Theme toggle control</div>
+            <div class="sub">Pill switch + live preview</div>
+          </div>
+          <div class="num">C</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 56px;">
+      <span class="kicker">— BRAND MARKS · ICONS · SOCIAL</span>
+      <div class="card-grid cols-3" id="grid-brand" style="margin-top: 16px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FACT SHEETS ───────────────────────────────────────── -->
+<section class="section" id="factsheets">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="kicker">— FACT SHEETS</span>
+        <h2 class="section-title">Governing rules.<br><em>Hard</em> facts.</h2>
+      </div>
+      <p class="section-lede">
+        The copywriting law of the land. Read these before writing a headline, a CTA, or a stat line. Each sheet is canonical — when language drifts, these win.
+      </p>
+    </div>
+
+    <div class="factsheets">
+      <aside class="fs-rail" id="fs-rail" aria-label="Fact sheet sections"></aside>
+      <div class="fs-content" id="fs-content"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────── -->
+<footer class="gallery-footer">
+  <div class="container">
+    <div class="row">
+      <div><b>IndiaNIC Design System</b> · v1.0 · 2026</div>
+      <div>Built from the production marketing site. <b>Since 1998.</b></div>
+      <div>Self-contained · open <code style="font-family:var(--font-mono);font-size:.92em;background:var(--surface);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">index.html</code> anywhere</div>
+    </div>
+  </div>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>

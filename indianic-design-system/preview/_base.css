@@ -1,0 +1,151 @@
+/* Shared base for preview cards — use this in every card HTML.
+   Cards are ~700px wide × 150–360px tall, drawn to the project's
+   real type/colour tokens. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/Fraunces_SOFT_WONK_opsz_wght_.ttf') format('truetype-variations'),
+       url('../fonts/Fraunces_SOFT_WONK_opsz_wght_.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/Fraunces-Italic_SOFT_WONK_opsz_wght_.ttf') format('truetype-variations'),
+       url('../fonts/Fraunces-Italic_SOFT_WONK_opsz_wght_.ttf') format('truetype');
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --flame: #FF6B1A;
+  --flame-2: #F7941D;
+  --ai-violet: #7C3AED;
+  --ai-cyan: #06B6D4;
+  --ink-950: #0A0A0A;
+  --ink-900: #111111;
+  --ink-card: #0d0d0d;
+  --ivory: #FAF7F2;
+  --ivory-2: #f6f4ef;
+  --ivory-3: #f0ece4;
+
+  --fg-on-dark: #ffffff;
+  --fg-on-dark-mute: rgba(255, 255, 255, 0.65);
+  --fg-on-dark-dim: rgba(255, 255, 255, 0.5);
+  --fg-on-dark-faint: rgba(255, 255, 255, 0.3);
+  --fg-on-light: #0A0A0A;
+  --fg-on-light-mute: rgba(10, 10, 10, 0.65);
+  --fg-on-light-dim: rgba(10, 10, 10, 0.5);
+  --fg-on-light-faint: rgba(10, 10, 10, 0.3);
+
+  --border-on-dark: rgba(255, 255, 255, 0.08);
+  --border-on-light: rgba(10, 10, 10, 0.08);
+
+  --font-display: 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-serif-2: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ── Semantic theme layer (mirrors colors_and_type.css) ── */
+:root,
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --bg:           var(--ink-950);
+  --surface:      var(--ink-card);
+  --fg:           var(--fg-on-dark);
+  --fg-mute:      var(--fg-on-dark-mute);
+  --fg-dim:       var(--fg-on-dark-dim);
+  --fg-faint:     var(--fg-on-dark-faint);
+  --border:       var(--border-on-dark);
+  color-scheme: dark;
+}
+:root[data-theme="light"],
+[data-theme="light"] {
+  --bg:           var(--ivory);
+  --surface:      var(--ivory-2);
+  --fg:           var(--fg-on-light);
+  --fg-mute:      var(--fg-on-light-mute);
+  --fg-dim:       var(--fg-on-light-dim);
+  --fg-faint:     var(--fg-on-light-faint);
+  --border:       var(--border-on-light);
+  color-scheme: light;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.card {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px 28px;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+}
+
+/* Back-compat: `.card.light` is equivalent to setting data-theme="light"
+   on the card. Prefer setting [data-theme="light"] on <html> for new cards. */
+.card.light {
+  --bg:        var(--ivory);
+  --surface:   var(--ivory-2);
+  --fg:        var(--fg-on-light);
+  --fg-mute:   var(--fg-on-light-mute);
+  --fg-dim:    var(--fg-on-light-dim);
+  --fg-faint:  var(--fg-on-light-faint);
+  --border:    var(--border-on-light);
+  background:  var(--ivory);
+  color:       var(--fg-on-light);
+  color-scheme: light;
+}
+
+/* Optional: split card into dark+light columns to show pairs */
+.card.split {
+  padding: 0;
+  flex-direction: row;
+  background: transparent;
+}
+.card.split > .half {
+  flex: 1;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.card.split > .half.dark  { background: var(--ink-950); color: var(--fg-on-dark);
+  --bg: var(--ink-950); --surface: var(--ink-card); --fg: var(--fg-on-dark);
+  --fg-mute: var(--fg-on-dark-mute); --fg-dim: var(--fg-on-dark-dim); --fg-faint: var(--fg-on-dark-faint);
+  --border: var(--border-on-dark); color-scheme: dark; }
+.card.split > .half.light { background: var(--ivory);   color: var(--fg-on-light);
+  --bg: var(--ivory); --surface: var(--ivory-2); --fg: var(--fg-on-light);
+  --fg-mute: var(--fg-on-light-mute); --fg-dim: var(--fg-on-light-dim); --fg-faint: var(--fg-on-light-faint);
+  --border: var(--border-on-light); color-scheme: light; }
+
+/* The mono kicker that introduces every section in the site */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+.card.light .kicker { color: var(--fg-on-light-dim); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}

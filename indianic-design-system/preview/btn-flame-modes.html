@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>btn-flame — dark &amp; light</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { overflow: hidden; }
+  .card.split { font-family: var(--font-body); }
+  .half {
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .half .k {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .half .k b { color: var(--flame); font-weight: 500; }
+
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .grp { display: flex; align-items: center; gap: 14px; }
+
+  .btn-flame {
+    background: var(--flame);
+    color: #0A0A0A;
+    border: 0;
+    padding: 14px 24px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-flame.sm {
+    padding: 8px 16px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .btn-flame.hover {
+    transform: scale(1.03);
+    box-shadow: 0 14px 40px -10px rgba(255,107,26,0.6);
+  }
+
+  /* Ghost / link-style — these MUST adapt per mode */
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--border);
+    padding: 14px 22px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .link-underline {
+    color: var(--fg);
+    font-size: 14px;
+    font-weight: 500;
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .legend {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--fg-faint);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+<div class="card split">
+  <!-- DARK -->
+  <div class="half dark">
+    <div class="k">— CTAs · ON DARK · <b>flame stays constant</b></div>
+    <div class="stack">
+      <div class="grp">
+        <button class="btn-flame">Get a Free AI Consultation <span>→</span></button>
+        <button class="btn-flame sm">Contact <span>↗</span></button>
+      </div>
+      <div class="grp">
+        <button class="btn-flame hover">Get a Free AI Consultation <span>→</span></button>
+        <span class="legend">:hover — scale(1.03) + flame shadow</span>
+      </div>
+      <div class="grp">
+        <button class="btn-ghost">View work <span>↗</span></button>
+        <a class="link-underline">Read the case study</a>
+      </div>
+    </div>
+    <div class="legend">— ghost border = white/08 · ink = white/100</div>
+  </div>
+
+  <!-- LIGHT -->
+  <div class="half light">
+    <div class="k">— CTAs · ON LIGHT</div>
+    <div class="stack">
+      <div class="grp">
+        <button class="btn-flame">Get a Free AI Consultation <span>→</span></button>
+        <button class="btn-flame sm">Contact <span>↗</span></button>
+      </div>
+      <div class="grp">
+        <button class="btn-flame hover">Get a Free AI Consultation <span>→</span></button>
+        <span class="legend">same hover shadow on ivory</span>
+      </div>
+      <div class="grp">
+        <button class="btn-ghost">View work <span>↗</span></button>
+        <a class="link-underline">Read the case study</a>
+      </div>
+    </div>
+    <div class="legend">— ghost border = ink/08 · ink = ink/100</div>
+  </div>
+</div>
+</body>
+</html>

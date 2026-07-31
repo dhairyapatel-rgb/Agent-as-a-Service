@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link underline + ghost</title>
+<link rel="stylesheet" href="_base.css">
+<style></style>
+</head>
+<body>
+<div class="card">
+
+  <div style="width: 100%; display:flex; flex-direction:column; gap: 22px;">
+    <div class="kicker">— SECONDARY / TEXT LINKS</div>
+    <div style="display:flex; align-items: center; gap: 28px; font-family: var(--font-body);">
+      <a href="#" style="color: var(--fg-on-dark); font-size: 16px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 3px;">View our work</a>
+      <a href="#" style="color: var(--flame); font-size: 14px; text-decoration: none; display:inline-flex; align-items:center; gap: 8px; font-weight: 500;">View More →</a>
+      <a href="#" style="color: var(--flame); font-size: 12px; text-decoration: none; display:inline-flex; align-items:center; gap: 4px; font-weight: 500;">Read more ↗</a>
+    </div>
+    <div style="display:flex; align-items: center; gap: 28px; font-family: var(--font-body);">
+      <a href="#" style="color: var(--fg-on-dark); font-size: 16px; text-decoration: none;">View our work</a>
+      <span class="mono" style="font-size: 10px; color: var(--fg-on-dark-dim);">default — underline grows from right→left on hover</span>
+    </div>
+    <div style="border-top: 1px solid var(--border-on-dark); padding-top: 18px;">
+      <button style="width: 40px; height: 40px; border: 1px solid var(--border-on-dark); border-radius: 9999px; background: transparent; color: var(--fg-on-dark); cursor: pointer; display:inline-flex; align-items:center; justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <span class="mono" style="font-size: 10px; color: var(--fg-on-dark-dim); margin-left: 14px;">circular icon button — 1px border, hover → flame</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

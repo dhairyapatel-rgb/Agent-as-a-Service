@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nav pill — dark &amp; light</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { overflow: hidden; }
+  .card { flex-direction: column; gap: 16px; padding: 20px; }
+
+  .stage {
+    flex: 1;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .stage.dark  { background: linear-gradient(180deg, #0A0A0A 0%, #0d0a08 100%); color: #fff;
+    --fg: #fff; --fg-mute: rgba(255,255,255,.6); --fg-dim: rgba(255,255,255,.5); --border: rgba(255,255,255,.08); color-scheme: dark; }
+  .stage.light { background: linear-gradient(180deg, #FAF7F2 0%, #f0ece4 100%); color: #0A0A0A;
+    --fg: #0A0A0A; --fg-mute: rgba(10,10,10,.6); --fg-dim: rgba(10,10,10,.5); --border: rgba(10,10,10,.08); color-scheme: light; }
+  .stage .mesh {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--mesh) 1px, transparent 1px),
+      linear-gradient(90deg, var(--mesh) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, black, transparent 70%);
+    pointer-events: none;
+  }
+  .stage.dark .mesh  { --mesh: rgba(255,255,255,.045); }
+  .stage.light .mesh { --mesh: rgba(0,0,0,.04); }
+
+  .legend {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+
+  .pill {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+    max-width: 640px;
+    height: 50px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 0 18px;
+    backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid var(--border);
+  }
+  .stage.dark .pill  { background: rgba(14,14,14,0.30); box-shadow: 0 10px 40px -10px rgba(0,0,0,.55); }
+  .stage.light .pill { background: rgba(250,247,242,0.55); box-shadow: 0 10px 30px -10px rgba(0,0,0,.18); }
+
+  .pill .sym {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--flame);
+    color: #0A0A0A;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-weight: 700; font-size: 12px;
+    flex-shrink: 0;
+  }
+  .pill .links {
+    display: flex; align-items: center; gap: 2px;
+    font-size: 13px; font-weight: 500;
+  }
+  .pill .links a {
+    color: var(--fg-mute);
+    padding: 8px 12px;
+    position: relative;
+    cursor: pointer;
+  }
+  .pill .links a.active { color: var(--fg); }
+  .pill .links a.active::after {
+    content: '';
+    position: absolute;
+    left: 12px; right: 12px;
+    bottom: 4px;
+    height: 2px;
+    background: var(--flame);
+    border-radius: 2px;
+  }
+  .pill .links a .dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--flame);
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .pill .cta {
+    background: var(--flame);
+    color: #0A0A0A;
+    border: 0;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="stage dark">
+    <div class="mesh"></div>
+    <nav class="pill">
+      <span class="sym">i.</span>
+      <div class="links">
+        <a class="active">Services</a>
+        <a>AI <span class="dot"></span></a>
+        <a>Industries</a>
+        <a>Work</a>
+        <a>Insights</a>
+      </div>
+      <button class="cta">Talk to us <span>→</span></button>
+    </nav>
+    <div class="legend">— pill nav on dark · rgba(14,14,14,.30) + blur</div>
+  </div>
+
+  <div class="stage light">
+    <div class="mesh"></div>
+    <nav class="pill">
+      <span class="sym">i.</span>
+      <div class="links">
+        <a class="active">Services</a>
+        <a>AI <span class="dot"></span></a>
+        <a>Industries</a>
+        <a>Work</a>
+        <a>Insights</a>
+      </div>
+      <button class="cta">Talk to us <span>→</span></button>
+    </nav>
+    <div class="legend">— pill nav on light · rgba(250,247,242,.55) + blur</div>
+  </div>
+
+</div>
+</body>
+</html>

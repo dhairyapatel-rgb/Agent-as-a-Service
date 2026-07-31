@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme modes — dark &amp; light</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { overflow: hidden; }
+  .card.split { font-family: var(--font-body); }
+
+  .half {
+    position: relative;
+    gap: 18px;
+  }
+  .half .lbl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+  .half .lbl .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--flame);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--flame) 20%, transparent);
+  }
+  .half h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    font-size: 30px;
+    line-height: 0.95;
+    color: var(--fg);
+  }
+  .half h2 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--fg);
+  }
+  .half .ld {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fg-mute);
+    max-width: 32ch;
+  }
+
+  /* token swatches */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .sw {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sw .chip {
+    height: 38px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .sw .nm {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--fg);
+    letter-spacing: 0.05em;
+  }
+  .sw .hx {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--fg-dim);
+  }
+
+  /* mini button + card to prove components flip */
+  .demo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .demo .btn {
+    background: var(--flame);
+    color: #0A0A0A;
+    border: 0;
+    padding: 9px 16px;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .demo .ghost {
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 500;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+  }
+
+  /* the centered seam — a flame medallion straddling the split */
+  .seam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--flame);
+    color: #0A0A0A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 18px;
+    box-shadow: 0 14px 40px -10px rgba(255,107,26,0.6);
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+<div class="card split">
+  <!-- DARK -->
+  <div class="half dark">
+    <div class="lbl"><span class="dot"></span>data-theme="dark" · default</div>
+    <h2>Dark-first<br>by <em>default</em>.</h2>
+    <div class="ld">Ink #0A0A0A body, ink-card #0d0d0d for surfaces, white-alpha for ink and borders. Flame stays the same accent.</div>
+
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0A0A0A"></div><div class="nm">--bg</div><div class="hx">#0A0A0A</div></div>
+      <div class="sw"><div class="chip" style="background:#0d0d0d"></div><div class="nm">--surface</div><div class="hx">#0d0d0d</div></div>
+      <div class="sw"><div class="chip" style="background:#ffffff"></div><div class="nm">--fg</div><div class="hx">#ffffff</div></div>
+      <div class="sw"><div class="chip" style="background:rgba(255,255,255,.08); outline: 1px dashed rgba(255,255,255,.18); outline-offset: -2px"></div><div class="nm">--border</div><div class="hx">white/08</div></div>
+    </div>
+
+    <div class="demo">
+      <button class="btn">Talk to us <span>→</span></button>
+      <span class="ghost">View work</span>
+    </div>
+  </div>
+
+  <span class="seam">i.</span>
+
+  <!-- LIGHT -->
+  <div class="half light">
+    <div class="lbl"><span class="dot"></span>data-theme="light"</div>
+    <h2>Ivory<br><em>counterpart</em>.</h2>
+    <div class="ld">Ivory #FAF7F2 body, ivory-2 #f6f4ef for surfaces, black-alpha for ink and borders. Same flame, same ink-card-on-light shadow language.</div>
+
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#FAF7F2"></div><div class="nm">--bg</div><div class="hx">#FAF7F2</div></div>
+      <div class="sw"><div class="chip" style="background:#f6f4ef"></div><div class="nm">--surface</div><div class="hx">#f6f4ef</div></div>
+      <div class="sw"><div class="chip" style="background:#0A0A0A"></div><div class="nm">--fg</div><div class="hx">#0A0A0A</div></div>
+      <div class="sw"><div class="chip" style="background:rgba(10,10,10,.08); outline: 1px dashed rgba(10,10,10,.18); outline-offset: -2px"></div><div class="nm">--border</div><div class="hx">black/08</div></div>
+    </div>
+
+    <div class="demo">
+      <button class="btn">Talk to us <span>→</span></button>
+      <span class="ghost">View work</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

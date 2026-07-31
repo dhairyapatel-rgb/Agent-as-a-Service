@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 1: Agent as a Service (AaaS) — IndiaNIC</title>
+  <meta name="description" content="Slide 1: Agent as a Service (AaaS): Deploying the Autonomous Enterprise. Production-ready AI agents fully managed by IndiaNIC.">
+  
+  <!-- Theme Resolver Script -->
+  <script src="indianic-design-system/theme.js"></script>
+
+  <!-- Google Fonts: Inter, Inter Tight, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Design System Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Mesh Grid Background -->
+  <div class="bg-mesh"></div>
+
+  <!-- Navigation Header -->
+  <header class="nav-header">
+    <div class="container">
+      <div class="nav-content">
+        <a href="index.html" class="brand-group">
+          <img id="brandLogoImg" class="brand-logo" src="indianic-design-system/assets/logo-on-dark.svg" alt="IndiaNIC">
+          <span class="badge-tag">SLIDE 01 / 08</span>
+        </a>
+        <div class="nav-controls">
+          <button id="themeToggle" class="theme-btn" onclick="toggleAppTheme()">
+            <span id="themeIcon">☀️</span> <span id="themeLabel">Light Mode</span>
+          </button>
+          <a href="screens/slide_02_problem.md" class="nav-link" style="color: var(--accent-blue);">
+            Next: Slide 02 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SLIDE HERO SECTION -->
+    <section class="slide-hero">
+      <div class="container">
+        <div class="mono-kicker">EST. 1998 · 500+ EXPERTS · AUTONOMOUS WORKFORCE LAYER</div>
+        
+        <h1 class="hero-headline">
+          Agent as a Service (AaaS): Deploying the <span class="serif-italic">Autonomous</span> Enterprise.
+        </h1>
+
+        <p class="lede-text">
+          Production-ready AI agents that execute workflows inside your business systems — fully managed by IndiaNIC.
+        </p>
+
+        <!-- ABSTRACT NODE NETWORK VISUALIZATION -->
+        <div class="network-visual-box">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; color: var(--fg-mute); margin-bottom: 1.5rem; letter-spacing: 0.08em;">
+            — SYSTEM ARCHITECTURE AT A GLANCE
+          </div>
+
+          <div class="node-network-graphic">
+            <!-- Node 1 -->
+            <div class="node-item">
+              <div class="node-dot"></div>
+              <div>
+                <div class="node-label">Enterprise APIs & DBs</div>
+                <div style="font-size: 0.78rem; color: var(--fg-mute);">Salesforce · SAP · Custom</div>
+              </div>
+            </div>
+
+            <div class="connector-line"></div>
+
+            <!-- Node 2 -->
+            <div class="node-item" style="border-color: var(--accent-blue);">
+              <div class="node-dot" style="background: var(--flame-orange); box-shadow: 0 0 12px var(--flame-orange);"></div>
+              <div>
+                <div class="node-label" style="color: var(--accent-blue);">LangGraph / CrewAI</div>
+                <div style="font-size: 0.78rem; color: var(--fg-mute);">Multi-Agent Engine</div>
+              </div>
+            </div>
+
+            <div class="connector-line"></div>
+
+            <!-- Node 3 -->
+            <div class="node-item">
+              <div class="node-dot"></div>
+              <div>
+                <div class="node-label">AWS Bedrock / Azure</div>
+                <div style="font-size: 0.78rem; color: var(--fg-mute);">Cloud Backbone</div>
+              </div>
+            </div>
+
+            <div class="connector-line"></div>
+
+            <!-- Node 4 -->
+            <div class="node-item" style="background: rgba(0,102,255,0.05); border-color: rgba(0,102,255,0.3);">
+              <div class="node-dot" style="background: var(--accent-blue);"></div>
+              <div>
+                <div class="node-label">IndiaNIC HITL Guardrails</div>
+                <div style="font-size: 0.78rem; color: var(--accent-blue);">Human Approval Dashboard</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 BUSINESS VALUE CARDS -->
+        <div class="card-grid">
+          <!-- Card 1 -->
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 class="card-title">Fully Managed SLA</h3>
+            <p class="card-desc">
+              Zero internal team needed. IndiaNIC handles design, API plumbing, guardrail tuning, and ongoing optimization under managed service contracts.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            </div>
+            <h3 class="card-title">Embedded Workforce</h3>
+            <p class="card-desc">
+              Agents operate directly inside your business applications and databases—retaining business context and executing real operational transactions.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <h3 class="card-title">Deterministic Safety</h3>
+            <p class="card-text card-desc">
+              Agents operate within strict permission boundaries. High-stakes operations pause automatically for human manager sign-off via a sleek HITL interface.
+            </p>
+          </div>
+        </div>
+
+        <!-- ACTION CALLOUT -->
+        <div style="margin-top: 3.5rem; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;">
+          <a href="screens/slide_02_problem.md" class="btn-primary">
+            Deploy Digital Workers →
+          </a>
+          <a href="index.html" class="btn-secondary">
+            ← Back to Overview
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER NAVIGATION -->
+  <footer class="slide-footer-nav">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <a href="index.html" class="nav-link">
+        ← Overview Page
+      </a>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--fg-mute);">
+        Slide 01 of 08
+      </span>
+      <a href="screens/slide_02_problem.md" class="nav-link">
+        Slide 02: The Core Problem →
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleAppTheme() {
+      if (window.indianicTheme) {
+        window.indianicTheme.toggleTheme();
+      } else {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        updateThemeUI(next);
+      }
+    }
+
+    function updateThemeUI(theme) {
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (theme === 'light') {
+        if (icon) icon.textContent = '🌙';
+        if (label) label.textContent = 'Dark Mode';
+      } else {
+        if (icon) icon.textContent = '☀️';
+        if (label) label.textContent = 'Light Mode';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      updateThemeUI(current);
+
+      if (window.indianicTheme && typeof window.indianicTheme.onChange === 'function') {
+        window.indianicTheme.onChange((newTheme) => {
+          updateThemeUI(newTheme);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

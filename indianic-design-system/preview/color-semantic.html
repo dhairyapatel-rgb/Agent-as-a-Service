@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semantic status</title>
+<link rel="stylesheet" href="_base.css">
+<style></style>
+</head>
+<body>
+<div class="card">
+
+  <div style="display:flex; flex-direction: column; gap: 12px; width: 100%;">
+    
+      <div style="display:flex; align-items:center; gap: 14px;">
+        <div style="width: 12px; height: 12px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55eaa;"></div>
+        <div style="width: 96px; height: 36px; background: #22c55e; border-radius: 8px;"></div>
+        <div class="mono" style="font-size: 10px; width: 88px;">OK / available</div>
+        <div style="font-size: 12px; color: var(--fg-on-dark-mute); flex: 1;">Status dots, success</div>
+        <div class="mono" style="font-size: 9px; color: var(--fg-on-dark-dim);">#22c55e</div>
+      </div>
+      <div style="display:flex; align-items:center; gap: 14px;">
+        <div style="width: 12px; height: 12px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 12px #fbbf24aa;"></div>
+        <div style="width: 96px; height: 36px; background: #fbbf24; border-radius: 8px;"></div>
+        <div class="mono" style="font-size: 10px; width: 88px;">WARN</div>
+        <div style="font-size: 12px; color: var(--fg-on-dark-mute); flex: 1;">Caution, pending</div>
+        <div class="mono" style="font-size: 9px; color: var(--fg-on-dark-dim);">#fbbf24</div>
+      </div>
+      <div style="display:flex; align-items:center; gap: 14px;">
+        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 12px #ef4444aa;"></div>
+        <div style="width: 96px; height: 36px; background: #ef4444; border-radius: 8px;"></div>
+        <div class="mono" style="font-size: 10px; width: 88px;">ERROR</div>
+        <div style="font-size: 12px; color: var(--fg-on-dark-mute); flex: 1;">Failure, destructive</div>
+        <div class="mono" style="font-size: 9px; color: var(--fg-on-dark-dim);">#ef4444</div>
+      </div>
+  </div>
+
+</div>
+</body>
+</html>

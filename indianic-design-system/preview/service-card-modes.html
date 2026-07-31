@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service card — dark &amp; light</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+  body { overflow: hidden; }
+  .card.split { font-family: var(--font-body); align-items: stretch; }
+  .half { gap: 14px; justify-content: space-between; }
+  .half .topbar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-dim);
+  }
+  .half .topbar b { color: var(--flame); font-weight: 500; }
+
+  .service-card {
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+  }
+  .half.dark .service-card  { background: #0d0d0d; }
+  .half.light .service-card { background: #f6f4ef; }
+
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--fg);
+  }
+  .service-card .desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fg-mute);
+  }
+  .service-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .service-card .chip {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--fg-mute);
+  }
+  .service-card .foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .service-card .view {
+    color: var(--flame);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .service-card .num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg-faint);
+  }
+
+  .seam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--flame);
+    color: #0A0A0A;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    z-index: 3;
+    box-shadow: 0 10px 24px -8px rgba(255,107,26,0.6);
+  }
+</style>
+</head>
+<body>
+<div class="card split">
+  <!-- DARK -->
+  <div class="half dark">
+    <div class="topbar"><span>— SERVICE CARD · DARK</span><b>data-theme="dark"</b></div>
+    <article class="service-card">
+      <h3>AI Web Application Development</h3>
+      <p class="desc">Scalable, intelligent platforms that automate workflows and surface real-time insights — built with production-grade AI from day one.</p>
+      <div class="chips">
+        <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">LangChain</span>
+      </div>
+      <div class="foot">
+        <a class="view" href="#">View More <span>→</span></a>
+        <span class="num">01 / 08</span>
+      </div>
+    </article>
+  </div>
+
+  <span class="seam">↔</span>
+
+  <!-- LIGHT -->
+  <div class="half light">
+    <div class="topbar"><span>— SERVICE CARD · LIGHT</span><b>data-theme="light"</b></div>
+    <article class="service-card">
+      <h3>AI Web Application Development</h3>
+      <p class="desc">Scalable, intelligent platforms that automate workflows and surface real-time insights — built with production-grade AI from day one.</p>
+      <div class="chips">
+        <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">LangChain</span>
+      </div>
+      <div class="foot">
+        <a class="view" href="#">View More <span>→</span></a>
+        <span class="num">01 / 08</span>
+      </div>
+    </article>
+  </div>
+</div>
+</body>
+</html>
