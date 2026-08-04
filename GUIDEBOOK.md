@@ -102,4 +102,5 @@ Each screen is detailed in a dedicated Markdown file under `screens/` for modula
 | Slide 5 | Managed Model vs. Ownership Matrix | [slide_05_managed_model.md](file:///Users/indianic/Agent%20as%20a%20Service/screens/slide_05_managed_model.md) |
 | Slide 6 | Operational Modules in Action | [slide_06_modules.md](file:///Users/indianic/Agent%20as%20a%20Service/screens/slide_06_modules.md) |
 | Slide 7 | Safety, Governance & Human-in-the-Loop | [slide_07_governance.md](file:///Users/indianic/Agent%20as%20a%20Service/screens/slide_07_governance.md) |
-| Slide 8 | Engagement Model & Next Steps | [slide_08_engagement.md](file:///Users/indianic/Agent%20as%20a%20Service/screens/slide_08_engagement.md) |
+| Slide 8 | Engagement Model & 4-Week Pilot | [slide_08_engagement.md](file:///Users/indianic/Agent%20as%20a%20Service/screens/slide_08_engagement.md) |
+| Slide 9 | Pricing & Managed Workforce SLA Tiers | [slide_09_pricing.md](file:///Users/indianic/Agent%20as%20a%20Service/screens/slide_09_pricing.md) |
